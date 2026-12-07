@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Portfolio Telemetry Demo</title>
+<style>
+  :root {
+    --bg: #0b1120; --card: #111827; --sub: #162033; --border: #1f2937;
+    --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8;
+    --ok: #10b981; --warn: #f59e0b; --danger: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px 24px 36px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5;
+  }
+  .zsvg-wrap { max-width: 1280px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  h1 { margin: 0; font-size: 21px; }
+  .zsvg-tag {
+    display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px;
+    background: rgba(56,189,248,0.14); color: var(--accent); font-size: 11px; font-weight: 700;
+  }
+  .zsvg-meta { font-size: 12px; color: var(--muted); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .zsvg-tab {
+    padding: 5px 12px; border-radius: 8px; font-size: 13px; color: var(--text);
+    text-decoration: none; background: var(--sub); border: 1px solid var(--border);
+  }
+  .zsvg-tab:hover, .zsvg-tab.active { border-color: var(--accent); color: var(--accent); }
+  .zsvg-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 18px;
+  }
+  .zsvg-card h2 { margin: 0 0 12px; font-size: 16px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .zsvg-sub { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .zsvg-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .zsvg-kpi { background: var(--sub); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .zsvg-kpi-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+  .zsvg-kpi-val { font-size: 22px; font-weight: 700; margin: 6px 0 4px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .zsvg-kpi-sub { font-size: 12px; color: var(--muted); }
+  .zsvg-badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+  .zsvg-badge-ok { background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.4); }
+  .zsvg-badge-warn { background: rgba(245,158,11,0.22); color: #fbbf24; border: 1px solid rgba(245,158,11,0.55); }
+  .zsvg-badge-danger { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid rgba(239,68,68,0.4); }
+  .zsvg-badge-info { background: rgba(56,189,248,0.16); color: #38bdf8; border: 1px solid rgba(56,189,248,0.4); }
+  .zsvg-badge-muted { background: #1e293b; color: #94a3b8; }
+  .zsvg-chart { width: 100%; height: auto; display: block; background: #0f172a; border-radius: 8px; border: 1px solid var(--border); }
+  .zsvg-stack-bar { display: flex; width: 100%; height: 22px; border-radius: 6px; overflow: hidden; background: #1e293b; }
+  .zsvg-stack-seg { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #0b1120; white-space: nowrap; overflow: hidden; }
+  .zsvg-table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { color: var(--muted); font-size: 12px; }
+  .zsvg-num { text-align: right; font-family: ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .zsvg-empty { padding: 18px; text-align: center; color: var(--muted); background: #0f172a; border: 1px dashed #334155; border-radius: 8px; font-size: 13px; }
+  #zsvg-tip {
+    position: fixed; display: none; pointer-events: none; z-index: 999;
+    background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8;
+    padding: 5px 9px; border-radius: 6px; font-size: 12px;
+  }
+  footer { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div id="zsvg-tip"></div>
+<div class="zsvg-wrap">
+  <header>
+    <div>
+      <h1>Portfolio Telemetry Demo <span class="zsvg-tag">OFFLINE · STDLIB ONLY</span></h1>
+      <div class="zsvg-meta">100% synthetic sample data · Pure stdlib offline HTML + inline SVG</div>
+    </div>
+    <div class="zsvg-meta">Generated: 2026-12-07 06:33:26 UTC</div>
+  </header>
+  <nav><a class='zsvg-tab active' href='#sec-1'>Overview</a><a class='zsvg-tab' href='#sec-2'>NAV &amp; Synchronized Underwater Drawdown</a><a class='zsvg-tab' href='#sec-3'>60/40 Allocation Drift Gauge &amp; Weights</a><a class='zsvg-tab' href='#sec-4'>Sample Execution Log</a></nav>
+  <section id='sec-1' class='zsvg-card'>  <h2>Overview <span class='zsvg-sub'></span></h2>  <div class='zsvg-kpi-grid'><div class='zsvg-kpi'>  <div class='zsvg-kpi-top'><span>Latest NAV</span><span class='zsvg-badge zsvg-badge-ok'>ACTIVE</span></div>  <div class='zsvg-kpi-val'>1.1260</div>  <div class='zsvg-kpi-sub'>+12.60% cumulative</div></div><div class='zsvg-kpi'>  <div class='zsvg-kpi-top'><span>Max Drawdown</span><span class='zsvg-badge zsvg-badge-ok'>IN BAND</span></div>  <div class='zsvg-kpi-val'>-3.97%</div>  <div class='zsvg-kpi-sub'>Ref line -15.0%</div></div><div class='zsvg-kpi'>  <div class='zsvg-kpi-top'><span>Sleeve Drift</span><span class='zsvg-badge zsvg-badge-danger'>TRIGGERED</span></div>  <div class='zsvg-kpi-val'>+3.00%</div>  <div class='zsvg-kpi-sub'>Suggested transfer: 9,000.00</div></div><div class='zsvg-kpi'>  <div class='zsvg-kpi-top'><span>External Dependencies</span><span class='zsvg-badge zsvg-badge-info'>VERIFIED</span></div>  <div class='zsvg-kpi-val'>0</div>  <div class='zsvg-kpi-sub'>Pure Python stdlib · Zero CDN</div></div></div></section><section id='sec-2' class='zsvg-card'>  <h2>NAV &amp; Synchronized Underwater Drawdown <span class='zsvg-sub'>Hover points for values</span></h2>  <svg viewBox='0 0 760 316' class='zsvg-chart' role='img' aria-label='Portfolio NAV NAV and Drawdown'><line x1='60' y1='188.0' x2='734' y2='188.0' stroke='#1e293b' stroke-dasharray='3,3'/><text x='52' y='192.0' text-anchor='end' fill='#94a3b8' font-size='11'>0.9292</text><line x1='60' y1='146.5' x2='734' y2='146.5' stroke='#1e293b' stroke-dasharray='3,3'/><text x='52' y='150.5' text-anchor='end' fill='#94a3b8' font-size='11'>0.9866</text><line x1='60' y1='105.0' x2='734' y2='105.0' stroke='#1e293b' stroke-dasharray='3,3'/><text x='52' y='109.0' text-anchor='end' fill='#94a3b8' font-size='11'>1.0440</text><line x1='60' y1='63.5' x2='734' y2='63.5' stroke='#1e293b' stroke-dasharray='3,3'/><text x='52' y='67.5' text-anchor='end' fill='#94a3b8' font-size='11'>1.1014</text><line x1='60' y1='22.0' x2='734' y2='22.0' stroke='#1e293b' stroke-dasharray='3,3'/><text x='52' y='26.0' text-anchor='end' fill='#94a3b8' font-size='11'>1.1588</text><line x1='60.0' y1='22' x2='60.0' y2='292' stroke='#f59e0b' stroke-width='1.5' stroke-dasharray='5,4'/><circle cx='60.0' cy='136.8' r='5.5' fill='none' stroke='#f59e0b' stroke-width='2'/><text x='68.0' y='34' text-anchor='start' fill='#fbbf24' font-size='11' font-weight='700'>Baseline</text><polyline fill='none' stroke='#a78bfa' stroke-width='2' stroke-dasharray='6,3' points='60.0,136.8 172.3,126.0 284.7,164.3 397.0,138.3 509.3,121.6 621.7,130.3 734.0,104.3'/><polyline fill='none' stroke='#38bdf8' stroke-width='2.4' points='60.0,136.8 172.3,113.7 284.7,143.3 397.0,102.1 509.3,72.5 621.7,83.3 734.0,45.7'/><circle cx='60.0' cy='136.8' r='2.8' fill='#a78bfa' stroke='#0f172a' stroke-width='1' data-tip='2026-01-05 Benchmark=1.0000'></circle><circle cx='172.3' cy='126.0' r='2.8' fill='#a78bfa' stroke='#0f172a' stroke-width='1' data-tip='2026-02-02 Benchmark=1.0150'></circle><circle cx='284.7' cy='164.3' r='2.8' fill='#a78bfa' stroke='#0f172a' stroke-width='1' data-tip='2026-03-02 Benchmark=0.9620'></circle><circle cx='397.0' cy='138.3' r='2.8' fill='#a78bfa' stroke='#0f172a' stroke-width='1' data-tip='2026-04-06 Benchmark=0.9980'></circle><circle cx='509.3' cy='121.6' r='2.8' fill='#a78bfa' stroke='#0f172a' stroke-width='1' data-tip='2026-05-04 Benchmark=1.0210'></circle><circle cx='621.7' cy='130.3' r='2.8' fill='#a78bfa' stroke='#0f172a' stroke-width='1' data-tip='2026-06-01 Benchmark=1.0090'></circle><circle cx='734.0' cy='104.3' r='2.8' fill='#a78bfa' stroke='#0f172a' stroke-width='1' data-tip='2026-07-06 Benchmark=1.0450'></circle><circle cx='60.0' cy='136.8' r='3.6' fill='#38bdf8' stroke='#0f172a' stroke-width='1.3' data-tip='2026-01-05 Portfolio NAV=1.0000 DD=0.00%'></circle><circle cx='172.3' cy='113.7' r='3.6' fill='#38bdf8' stroke='#0f172a' stroke-width='1.3' data-tip='2026-02-02 Portfolio NAV=1.0320 DD=0.00%'></circle><circle cx='284.7' cy='143.3' r='3.6' fill='#38bdf8' stroke='#0f172a' stroke-width='1.3' data-tip='2026-03-02 Portfolio NAV=0.9910 DD=-3.97%'></circle><circle cx='397.0' cy='102.1' r='3.6' fill='#38bdf8' stroke='#0f172a' stroke-width='1.3' data-tip='2026-04-06 Portfolio NAV=1.0480 DD=0.00%'></circle><circle cx='509.3' cy='72.5' r='3.6' fill='#38bdf8' stroke='#0f172a' stroke-width='1.3' data-tip='2026-05-04 Portfolio NAV=1.0890 DD=0.00%'></circle><circle cx='621.7' cy='83.3' r='3.6' fill='#38bdf8' stroke='#0f172a' stroke-width='1.3' data-tip='2026-06-01 Portfolio NAV=1.0740 DD=-1.38%'></circle><circle cx='734.0' cy='45.7' r='3.6' fill='#38bdf8' stroke='#0f172a' stroke-width='1.3' data-tip='2026-07-06 Portfolio NAV=1.1260 DD=0.00%'></circle><polygon points='60.0,214.0 60.0,214.0 172.3,214.0 284.7,232.2 397.0,214.0 509.3,214.0 621.7,220.3 734.0,214.0 734.0,214.0' fill='rgba(239,68,68,0.28)' stroke='#ef4444' stroke-width='1.2'/><line x1='60' y1='214' x2='734' y2='214' stroke='#334155'/><line x1='60' y1='282.8' x2='734' y2='282.8' stroke='#ef4444' stroke-dasharray='5,3' stroke-width='1.3'/><text x='52' y='223' text-anchor='end' fill='#94a3b8' font-size='10'>0%</text><text x='52' y='285.8' text-anchor='end' fill='#f87171' font-size='10' font-weight='700'>-15.0%</text><text x='60.0' y='310' text-anchor='middle' fill='#94a3b8' font-size='10'>2026-01-05</text><text x='172.3' y='310' text-anchor='middle' fill='#94a3b8' font-size='10'>2026-02-02</text><text x='284.7' y='310' text-anchor='middle' fill='#94a3b8' font-size='10'>2026-03-02</text><text x='397.0' y='310' text-anchor='middle' fill='#94a3b8' font-size='10'>2026-04-06</text><text x='509.3' y='310' text-anchor='middle' fill='#94a3b8' font-size='10'>2026-05-04</text><text x='621.7' y='310' text-anchor='middle' fill='#94a3b8' font-size='10'>2026-06-01</text><text x='734.0' y='310' text-anchor='middle' fill='#94a3b8' font-size='10'>2026-07-06</text></svg></section><section id='sec-3' class='zsvg-card'>  <h2>60/40 Allocation Drift Gauge &amp; Weights <span class='zsvg-sub'>Tolerance band ±3%</span></h2>  <svg viewBox='0 0 360 185' class='zsvg-chart' style='max-width:390px;margin:0 auto' role='img' aria-label='Allocation Drift Gauge'><path d='M 60.00 155.00 A 120.0 120.0 0 0 1 113.33 55.22' fill='none' stroke='#ef4444' stroke-width='18'/><path d='M 113.33 55.22 A 120.0 120.0 0 0 1 134.08 44.13' fill='none' stroke='#f59e0b' stroke-width='18'/><path d='M 134.08 44.13 A 120.0 120.0 0 0 1 225.92 44.13' fill='none' stroke='#10b981' stroke-width='18'/><path d='M 225.92 44.13 A 120.0 120.0 0 0 1 246.67 55.22' fill='none' stroke='#f59e0b' stroke-width='18'/><path d='M 246.67 55.22 A 120.0 120.0 0 0 1 300.00 155.00' fill='none' stroke='#ef4444' stroke-width='18'/><line x1='180.0' y1='155.0' x2='236.67' y2='70.19' stroke='#f8fafc' stroke-width='3.2' stroke-linecap='round'/><circle cx='180.0' cy='155.0' r='6.5' fill='#38bdf8' stroke='#0f172a' stroke-width='2'/><text x='36' y='172' fill='#94a3b8' font-size='11'>-8%</text><text x='180' y='24' text-anchor='middle' fill='#94a3b8' font-size='11'>0% (Band ±3%)</text><text x='324' y='172' text-anchor='end' fill='#94a3b8' font-size='11'>+8%</text><text x='180.0' y='125' text-anchor='middle' fill='#f8fafc' font-size='21' font-weight='700'>+3.00%</text></svg><div style='margin-top:14px'><div class='zsvg-stack-bar'><div class='zsvg-stack-seg' style='width:42.00%;background:#38bdf8' data-tip='EQUITY_CORE: 42.0%'>EQUITY_CORE 42%</div><div class='zsvg-stack-seg' style='width:35.00%;background:#10b981' data-tip='BOND_10Y: 35.0%'>BOND_10Y 35%</div><div class='zsvg-stack-seg' style='width:13.00%;background:#f59e0b' data-tip='GOLD: 13.0%'>GOLD 13%</div><div class='zsvg-stack-seg' style='width:10.00%;background:#a78bfa' data-tip='COMMODITY: 10.0%'>COMMODITY 10%</div></div></div></section><section id='sec-4' class='zsvg-card'>  <h2>Sample Execution Log <span class='zsvg-sub'></span></h2>  <div class='zsvg-table-wrap'><table><thead><tr><th class=''>Date</th><th class=''>Ticker</th><th class=''>Side</th><th class='zsvg-num'>Qty</th><th class='zsvg-num'>Price</th></tr></thead><tbody><tr><td class=''>2026-07-06</td><td class=''>EQUITY_CORE</td><td class=''>BUY</td><td class='zsvg-num'>1,200</td><td class='zsvg-num'>2.415</td></tr>
+<tr><td class=''>2026-07-06</td><td class=''>BOND_10Y</td><td class=''>SELL</td><td class='zsvg-num'>300</td><td class='zsvg-num'>105.120</td></tr></tbody></table></div></section>
+  <footer>Generated with zero-dep-svg-dashboard · Zero external CDN · Pure Python stdlib</footer>
+</div>
+<script>
+(function() {
+  var tip = document.getElementById('zsvg-tip');
+  document.addEventListener('mousemove', function(e) {
+    var el = e.target.closest ? e.target.closest('[data-tip]') : null;
+    if (el && el.getAttribute('data-tip')) {
+      tip.textContent = el.getAttribute('data-tip');
+      tip.style.display = 'block';
+      tip.style.left = Math.min(window.innerWidth - 260, e.clientX + 12) + 'px';
+      tip.style.top = (e.clientY + 14) + 'px';
+    } else {
+      tip.style.display = 'none';
+    }
+  });
+})();
+</script>
+</body>
+</html>
