@@ -1,5 +1,11 @@
 # zero-dep-svg-dashboard
 
+[![CI](https://github.com/chenqi3366/zero-dep-svg-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/chenqi3366/zero-dep-svg-dashboard/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+**[▶ Live Demo](https://chenqi3366.github.io/zero-dep-svg-dashboard/)** — a fully synthetic sample dashboard rendered by this library. One HTML file, inline SVG, zero network requests.
+
 A **zero-dependency, pure Python standard-library** generator for self-contained offline HTML + inline SVG financial and system telemetry dashboards.
 
 Built for environments where you want a reliable, auditable monitoring artifact that opens instantly in any browser with **zero network requests, zero CDN dependencies, and zero third-party Python packages** (`pandas`, `numpy`, `matplotlib`, `jinja2` are not required).
